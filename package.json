@@ -1,0 +1,25 @@
+{
+  "name": "humograph",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"tsx watch server/index.ts\" \"vite client\"",
+    "build": "vite build client --outDir ../dist --emptyOutDir",
+    "start": "tsx server/index.ts",
+    "sauvegarde": "tsx scripts/sauvegarde.ts",
+    "restauration": "tsx scripts/restauration.ts"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tsx": "^4.19.3",
+    "vite": "^8.1.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

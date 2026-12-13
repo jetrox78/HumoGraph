@@ -1,0 +1,176 @@
+:root {
+  /* Fond arcade (nouveau fond du site, ex-page d'accueil) */
+  --arcade-bg: #0b0a17;
+  --arcade-bg-2: #14112a;
+  --arcade-pink: #ff3d81;
+  --arcade-cyan: #2ff3e0;
+  --arcade-amber: #ffb020;
+  --arcade-muted: #a79fc9;
+
+  /* Palette "arcade" (accueil, dashboard) */
+  --ink: #1e1b2e;
+  --gold: #fde047;
+  --cream: #f5f0e6;
+
+  /* Barre de navigation */
+  --header-bg: rgba(15, 15, 25, 0.4);
+  --header-border: rgba(255, 255, 255, 0.1);
+
+  /* Cartes */
+  --card-bg: #ffffff;
+  --card-shadow: 0 8px 32px rgba(15, 15, 25, 0.12);
+  --card-shadow-hover: 0 12px 40px rgba(15, 15, 25, 0.16);
+  --card-border: rgba(15, 15, 25, 0.06);
+
+  /* Texte */
+  --text-on-gradient: #ffffff;
+  --text-on-gradient-muted: rgba(255, 255, 255, 0.82);
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-in-card-muted: #94a3b8;
+
+  /* Accents */
+  --accent-orange: #f97316;
+  --accent-purple: #9333ea;
+  --accent-gradient: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #9333ea 100%);
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --accent-border: rgba(249, 115, 22, 0.35);
+  --eyebrow-color: rgba(255, 255, 255, 0.75);
+
+  /* États */
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --success-text: #059669;
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --error-border: rgba(239, 68, 68, 0.35);
+  --error-text: #dc2626;
+  --warning: #f59e0b;
+
+  /* Layout */
+  --content-max-width: 720px;
+  --content-wide-max-width: 960px;
+  --radius-sm: 0.625rem;
+  --radius: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Typographie */
+  color: var(--text-on-gradient);
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+  /* Chrome/Safari mobile affichent un flash de surbrillance bleu au tap,
+     indépendant du contour de focus clavier (déjà géré dans pages.css) :
+     c'est lui qui fait le halo bleu autour des boutons (ex: "Rejoindre"). */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sans ça, seul <body> a un fond sombre : quand on "tire" la page au-delà
+   du bas (rebond élastique iOS Safari/Chrome), c'est le blanc par défaut
+   de <html> qui apparaît furtivement dans cette zone. Même couleur que le
+   bas du dégradé du body pour un raccord invisible. */
+html {
+  background: var(--arcade-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  /* 100vh puis surchargé par 100dvh (repli silencieux si non supporté) :
+     100vh ne bouge pas quand la barre d'adresse mobile se cache/réapparaît,
+     ce qui provoquait un redimensionnement brutal du body ("ça bouge"). */
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Filet de sécurité anti-débordement horizontal : certains éléments
+     décoratifs (sprites arcade en position fixed, tickets avec transform
+     rotate) peuvent légèrement déborder sur très petits écrans. Ça masque
+     le débordement sans jamais toucher au scroll vertical normal de la
+     page (seul l'axe X est contraint). */
+  overflow-x: hidden;
+  position: relative;
+  background:
+    radial-gradient(60% 45% at 18% 8%, rgba(255, 61, 129, 0.28), transparent 60%),
+    radial-gradient(50% 40% at 85% 0%, rgba(47, 243, 224, 0.2), transparent 60%),
+    linear-gradient(180deg, var(--arcade-bg) 0%, var(--arcade-bg-2) 55%, var(--arcade-bg) 100%);
+  background-attachment: fixed;
+}
+
+/* Sol quadrillé en perspective, façon borne d'arcade */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46vh;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(47, 243, 224, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 243, 224, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 55%);
+  mask-image: linear-gradient(180deg, transparent, black 55%);
+  transform: perspective(320px) rotateX(58deg);
+  transform-origin: bottom;
+  opacity: 0.55;
+}
+
+/* Scanlines CRT, discrètes, par-dessus tout le contenu */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.1) 3px);
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  body {
+    /* background-attachment: fixed est coûteux à repeindre sur mobile et
+       accentue la sensation de saut quand le viewport change de hauteur
+       (clavier, barre d'adresse). scroll est aussi léger, sans le jank. */
+    background-attachment: scroll;
+  }
+}
+
+/* Téléphone en mode paysage : la hauteur devient la ressource rare.
+   On ne touche à aucune règle de mise en page, seulement au sol quadrillé
+   décoratif dont l'espace peut être réduit sans rien casser. */
+@media (max-width: 900px) and (orientation: landscape) {
+  body::before {
+    height: 28vh;
+  }
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
